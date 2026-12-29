@@ -1,0 +1,72 @@
+[
+  {
+    "id": "D01",
+    "employer": "Demo Bank",
+    "role": "Relationship executive",
+    "volume": 300,
+    "challenge": "Repeated screening of entry-level banking sales applicants.",
+    "skills": [
+      "Numeracy",
+      "customer focus",
+      "process judgement"
+    ],
+    "expected": "High-volume role-specific hiring assessment; show sample frontline assessment.",
+    "expectedRationale": "Role-fit evaluation and comparable results can support screening."
+  },
+  {
+    "id": "D02",
+    "employer": "Demo Retail",
+    "role": "Store associate",
+    "volume": 500,
+    "challenge": "Hiring across locations; interview consistency varies.",
+    "skills": [
+      "Customer focus",
+      "simple arithmetic",
+      "judgement"
+    ],
+    "expected": "High-volume role-specific hiring assessment; show customer-facing examples.",
+    "expectedRationale": "Standardised questions and role reports support comparison."
+  },
+  {
+    "id": "D03",
+    "employer": "Demo Contact Centre",
+    "role": "Customer support agent",
+    "volume": 200,
+    "challenge": "High application volume and inconsistent complaint-handling evaluation.",
+    "skills": [
+      "Customer service",
+      "judgement",
+      "communication"
+    ],
+    "expected": "High-volume role-specific hiring assessment; explain communication check needs tailoring.",
+    "expectedRationale": "Test job relevance without promising a particular assessment configuration."
+  },
+  {
+    "id": "D04",
+    "employer": "Demo Consumer Goods",
+    "role": "Field sales associate",
+    "volume": 150,
+    "challenge": "Need to identify job-ready entrants without repetitive manual screening.",
+    "skills": [
+      "Numeracy",
+      "customer focus",
+      "process discipline"
+    ],
+    "expected": "High-volume role-specific hiring assessment; show relevant sales scenarios.",
+    "expectedRationale": "Role mapping and candidate coordination can support the workflow."
+  },
+  {
+    "id": "D05",
+    "employer": "Demo Logistics",
+    "role": "Delivery support associate",
+    "volume": 400,
+    "challenge": "Multiple sites and time-sensitive support decisions.",
+    "skills": [
+      "Process judgement",
+      "basic numeracy",
+      "customer handling"
+    ],
+    "expected": "High-volume role-specific hiring assessment; show judgement example.",
+    "expectedRationale": "Relevant scenarios demonstrate skills; validate actual role configuration with AssessHub."
+  }
+]

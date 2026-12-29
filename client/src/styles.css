@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/standard.css";
+
+/*
+  The design borrows from the OMR answer sheet: form-blue ink, graphite fills,
+  timing marks down the edge. One rule holds it together:
+  things you press are round, things you read are square.
+*/
+@theme {
+  --color-form: #1c34e8;
+  --color-form-dark: #1326b4;
+  --color-deep: #0a1352;
+  --color-wash: #eaeeff;
+  --color-rule: #bcc7f7;
+  --color-graphite: #1c2033;
+  --color-lead: #575e78;
+  --color-marker: #ffde2e;
+  --color-correct: #0b6b46;
+  --color-incorrect: #b3261e;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --radius-*: initial;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  html { color: var(--color-graphite); background: #fff; -webkit-font-smoothing: antialiased; }
+  body { font-size: 1.0625rem; line-height: 1.5; }
+  button, label:has(input), summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--focus, var(--color-form)); outline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1:focus { outline: none; }
+  ::selection { background: var(--color-marker); color: var(--color-graphite); }
+}
+
+@layer components {
+  /* Expanded and heavy, like the title block of a printed form. */
+  .display { font-stretch: 122%; font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; }
+  .title { font-stretch: 112%; font-weight: 720; letter-spacing: -0.02em; line-height: 1.12; }
+  .figure { font-stretch: 122%; font-weight: 800; letter-spacing: -0.05em; line-height: 0.8; font-variant-numeric: tabular-nums; }
+  .on-ink { --focus: var(--color-marker); }
+
+  .timing { background: repeating-linear-gradient(var(--color-graphite) 0 7px, transparent 7px 28px); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .7rem 1.6rem; border-radius: 9999px; font-weight: 650; border: 2px solid transparent; transition: background-color .15s, color .15s, border-color .15s; }
+  .btn:disabled { opacity: .45; }
+  .btn-form { background: var(--color-form); color: #fff; }
+  .btn-form:hover:not(:disabled) { background: var(--color-form-dark); }
+  .btn-paper { background: #fff; color: var(--color-form); }
+  .btn-paper:hover:not(:disabled) { background: var(--color-marker); color: var(--color-graphite); }
+  .btn-line { border-color: currentColor; }
+  .btn-line:hover:not(:disabled) { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .textlink { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; padding-block: .5rem; }
+  .textlink:hover { text-decoration-thickness: 3px; }
+
+  .chip { border-radius: 9999px; border: 2px solid rgb(255 255 255 / .55); padding: .5rem 1.1rem; font-weight: 550; transition: background-color .15s, color .15s; }
+  .chip:hover { border-color: #fff; }
+  .chip[aria-pressed="true"] { background: #fff; color: var(--color-form); border-color: #fff; }
+
+  /* An input written on the blue form: one ruled line, large type. */
+  .line-input { width: 100%; background: transparent; border: 0; border-bottom: 3px solid #fff; padding: .4rem 0; color: #fff; font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1.25; }
+  .line-input::placeholder { color: rgb(255 255 255 / .62); font-weight: 400; }
+  .line-input:focus-visible { outline: 0; border-color: var(--color-marker); }
+  .line-input option { color: var(--color-graphite); font-size: 1rem; }
+
+  .mark { background: var(--color-marker); color: var(--color-graphite); padding: .05em .35em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+}
+
+.bubble { display: inline-grid; place-items: center; flex: none; border-radius: 9999px; border: 2px solid currentColor; font-weight: 650; line-height: 1; position: relative; }
+.bubble::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: var(--fill, var(--color-graphite)); scale: 0; transition: scale .22s cubic-bezier(.2, .9, .3, 1.2); }
+.bubble[data-on="true"]::after { scale: 1; }
+
+.working i { width: 1.1rem; height: 1.1rem; border-radius: 9999px; border: 2px solid currentColor; animation: working 1.4s infinite; }
+.working i:nth-child(2) { animation-delay: .15s; } .working i:nth-child(3) { animation-delay: .3s; } .working i:nth-child(4) { animation-delay: .45s; }
+@keyframes working { 0%, 70%, 100% { background: transparent; } 25%, 45% { background: currentColor; } }
+
+/* The sheet passing under the reader, once, when a test is submitted. */
+.scan { position: absolute; inset-inline: 0; top: 0; height: 5px; background: var(--color-form); box-shadow: 0 0 0 9px rgb(28 52 232 / .16); animation: scan 1.5s cubic-bezier(.5, 0, .4, 1) forwards; }
+@keyframes scan { 0% { top: 0; } 92% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+dialog::backdrop { background: rgb(10 19 82 / .55); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media print {
+  .no-print { display: none !important; }
+  .print-plain { background: #fff !important; color: #000 !important; padding: 0 !important; }
+}

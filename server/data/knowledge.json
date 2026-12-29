@@ -1,0 +1,146 @@
+{
+  "facts": [
+    {
+      "id": "F01",
+      "offering": "High-volume hiring",
+      "text": "Role-specific assessments can evaluate job-relevant skills using workplace scenarios.",
+      "source": "https://www.assesshub.com/high-volume-hiring/",
+      "boundary": "May describe the capability. Do not guarantee quality or predictive accuracy."
+    },
+    {
+      "id": "F02",
+      "offering": "High-volume hiring",
+      "text": "Bulk assignment of applicants can support large recruitment drives.",
+      "source": "https://www.assesshub.com/high-volume-hiring/",
+      "boundary": "Do not state a specific capacity, SLA or integration promise unless confirmed."
+    },
+    {
+      "id": "F03",
+      "offering": "High-volume hiring",
+      "text": "Assessment results and role reports help recruiters compare candidates and review areas for further discussion.",
+      "source": "https://www.assesshub.com/high-volume-hiring/",
+      "boundary": "The recruiter makes the decision. No automatic selection or validated demo thresholds."
+    },
+    {
+      "id": "F04",
+      "offering": "High-volume hiring",
+      "text": "Public product material describes multilingual delivery.",
+      "source": "https://www.assesshub.com/high-volume-hiring/",
+      "boundary": "Confirm supported languages and configuration with product team."
+    },
+    {
+      "id": "F05",
+      "offering": "Functional skills",
+      "text": "Role-relevant functional tests evaluate practical skills and task readiness.",
+      "source": "https://www.assesshub.com/functional-skills-test/",
+      "boundary": "No guarantee that a screening test alone predicts performance."
+    },
+    {
+      "id": "F06",
+      "offering": "Customer-facing hiring",
+      "text": "AssessHub offers job-specific assessments for sales, service and support roles.",
+      "source": "https://www.assesshub.com/assesshub-hire-hiring-assessment-for-customer-facing-roles/",
+      "boundary": "Confirm the exact tests for a customer role."
+    },
+    {
+      "id": "F07",
+      "offering": "Talent development",
+      "text": "Role- and level-specific competency assessments and virtual assessment centres support talent development.",
+      "source": "https://www.assesshub.com/assesshub-develop-talent-development-assessment-test-platform/",
+      "boundary": "Do not invent validity/norms or promise promotion outcomes."
+    },
+    {
+      "id": "F08",
+      "offering": "Talent development",
+      "text": "Assessment information can support skill-gap and development discussions.",
+      "source": "https://www.assesshub.com/",
+      "boundary": "Do not claim a development improvement without verified evidence."
+    },
+    {
+      "id": "F09",
+      "offering": "Automation",
+      "text": "SuperBot supports candidate coordination, engagement and pre-assessment activities.",
+      "source": "https://www.assesshub.com/",
+      "boundary": "Feature availability depends on confirmed scope; do not claim all channels or integrations."
+    },
+    {
+      "id": "F10",
+      "offering": "Product positioning",
+      "text": "AssessHub supports hiring and talent development with role-specific online assessments.",
+      "source": "https://www.assesshub.com/",
+      "boundary": "Keep claims specific and evidence-backed."
+    }
+  ],
+  "faqs": [
+    {
+      "id": "FAQ01",
+      "question": "What does AssessHub do?",
+      "answer": "It provides online role-specific skills assessments and automation tools for enterprise hiring and development.",
+      "source": "https://www.assesshub.com/",
+      "boundary": "No guaranteed outcome."
+    },
+    {
+      "id": "FAQ02",
+      "question": "Can we use it for mass hiring?",
+      "answer": "Yes, AssessHub offers a high-volume hiring assessment solution for large applicant groups and customer-facing roles.",
+      "source": "https://www.assesshub.com/high-volume-hiring/",
+      "boundary": "Confirm scale and workflow requirements."
+    },
+    {
+      "id": "FAQ03",
+      "question": "Do you assess job-specific skills?",
+      "answer": "Yes. Public product material describes role-specific assessments and practical workplace scenarios.",
+      "source": "https://www.assesshub.com/assesshub-hire-hiring-assessment-for-customer-facing-roles/",
+      "boundary": "Confirm exact test mapping."
+    },
+    {
+      "id": "FAQ04",
+      "question": "Can we customise assessments for our roles?",
+      "answer": "Role-specific assessment options are available. The exact test, skill mapping and configuration should be confirmed with the product team.",
+      "source": "https://www.assesshub.com/high-volume-hiring/",
+      "boundary": "No automatic custom build promise."
+    },
+    {
+      "id": "FAQ05",
+      "question": "Can candidates use different languages?",
+      "answer": "Public product material describes multilingual delivery. Confirm the specific language and configuration with AssessHub.",
+      "source": "https://www.assesshub.com/high-volume-hiring/",
+      "boundary": "Do not invent a language list."
+    },
+    {
+      "id": "FAQ06",
+      "question": "What does the recruiter receive?",
+      "answer": "Assessment results and role-specific reports can help a recruiter understand responses and evaluate role fit.",
+      "source": "https://www.assesshub.com/high-volume-hiring/",
+      "boundary": "The sample report is fictional."
+    },
+    {
+      "id": "FAQ07",
+      "question": "Can you automate candidate coordination?",
+      "answer": "SuperBot supports candidate communication, coordination and pre-assessment steps, subject to the agreed workflow.",
+      "source": "https://www.assesshub.com/",
+      "boundary": "No specific integration promise."
+    },
+    {
+      "id": "FAQ08",
+      "question": "Can I experience a sample before speaking to sales?",
+      "answer": "Yes, this MVP offers an illustrative six-question experience and a sample report.",
+      "source": "MVP fixture",
+      "boundary": "Not the live product."
+    },
+    {
+      "id": "FAQ09",
+      "question": "What is the price for 50,000 candidates?",
+      "answer": "Commercial terms depend on the final scope; I can record the requirement for the sales team.",
+      "source": "Needs sales confirmation",
+      "boundary": "No price quote."
+    },
+    {
+      "id": "FAQ10",
+      "question": "Can you guarantee 100% hiring accuracy or integrate with our proprietary HRMS?",
+      "answer": "I cannot guarantee hiring outcomes or confirm an unverified integration. I can capture the requirement for product or sales review.",
+      "source": "Needs product confirmation",
+      "boundary": "No unsupported guarantee."
+    }
+  ]
+}

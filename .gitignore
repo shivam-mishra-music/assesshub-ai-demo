@@ -1,0 +1,14 @@
+node_modules
+.env
+*.db
+*.db-*
+client/dist
+.DS_Store
+
+client/test-results/
+client/playwright-report/
+
+.vercel/
+.env.*
+!.env.example
+server/data/starter-pack.xlsx

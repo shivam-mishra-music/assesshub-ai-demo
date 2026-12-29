@@ -1,0 +1,12 @@
+**/node_modules
+**/.env
+**/*.db*
+client/dist
+docs
+
+.git
+.vercel
+**/.env.*
+**/*.xlsx
+client/test-results
+client/playwright-report

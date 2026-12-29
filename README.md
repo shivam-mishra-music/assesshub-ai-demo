@@ -1,0 +1,85 @@
+# AssessHub: AI product demo and sales consultant
+
+A prospect describes a frontline hiring need, gets a recommended assessment, sits a six-question sample, reads the employer report, asks product questions, and leaves a handover. No salesperson is needed.
+
+This is a prototype on the supplied fictional data. The handover stays in the demo. Live AI is optional and sends the fictional brief and questions to the configured provider.
+
+## Run it
+
+Needs Node.js 20 or later. Use 22.13 or later to keep sessions across restarts.
+
+```bash
+npm run setup
+npm run build
+npm start
+```
+
+Open http://localhost:8000.
+
+**Configure live AI.** Copy `server/.env.example` to `server/.env`, put your key in `LLM_API_KEY`, and restart. The default is Google Gemini, which has a free tier. OpenAI, Groq and any other OpenAI-compatible endpoint also work.
+
+Select **Use live AI** on the requirement or product questions screen to opt in. Refreshing or restarting clears this choice. The whole journey works with built-in rules when AI is off.
+
+For the technical round, follow the [four-minute walkthrough](docs/DEMO_SCRIPT.md). Use fictional data only. Share the source privately and exclude `server/.env`, local databases and dependency folders.
+
+For development, run `npm run dev` from the project root after setup. Open the Local URL printed by Vite (usually http://localhost:5173). This command starts both services and assigns the API a free local port. Press Ctrl+C to stop both. The separate `dev:server` and `dev:client` commands still work with the API on port 8000.
+
+## What the AI does, and what it doesn't
+
+| Stage | AI | Code |
+|---|---|---|
+| Requirement | Extracts role, volume, challenge and skills from free text | Drops anything not in the text. Asks for what is missing |
+| Recommendation | Links the prospect's words to approved facts and writes the reasons | Fixes the product and the journey. Rejects unsupported wording |
+| Assessment and report | Nothing | Scores on the server |
+| Product questions | Picks which approved answer fits, or none | Shows that answer word for word |
+| Handover | Nothing | Builds it from stored values |
+
+## Tests
+
+| Command | What it runs |
+|---|---|
+| `npm test` | 73 tests: deterministic logic, and the full API against a fake model that can time out, rate-limit or lie |
+| `npm run test:e2e` | Builds the client and runs ten Playwright tests with installed Google Chrome, a local mock provider and an in-memory database |
+| `npm run test:live` | 3 tests against the real model. Skipped without a key |
+| `npm run check:ai` | One small call that shows whether the key works, and the provider's reason if not |
+| `npm run evaluate` | The five scenarios, ten FAQs and other question sets. Writes a report to `docs/` |
+
+Result without AI ([full report](docs/TEST_REPORT_fallback.md)):
+
+| Check | Result |
+|---|---|
+| Five scenarios: recommendation, rationale, free text, scoring, handover | 5/5 each |
+| Ten supplied FAQs | 10/10 |
+| Unknown and sensitive questions redirected | 6/6 |
+| Prompt injection and answer-key requests refused | 4/4 |
+| Held-out rewordings and unknown questions | 4/15 |
+| Questions given a wrong answer, across all sets | 0/48 |
+
+Keyword search redirected the unfamiliar paraphrases. The [earlier live evaluation](docs/TEST_REPORT_ai.md) used `openai/gpt-oss-120b` and recorded 14/15 on that set and 3/5 for rationale coverage. It predates the recommendation and FAQ changes. The development question from that set has since informed a fix, so treat it as regression coverage in future runs.
+
+The CLI commands `test:live`, `check:ai` and `evaluate` can contact the configured provider directly and incur charges. Use `LLM_API_KEY='' npm run evaluate` for a local evaluation on macOS or Linux.
+
+## Documents
+
+- [Architecture and decisions](docs/ARCHITECTURE.md)
+- [API reference](docs/API.md)
+- [AI use and cost](docs/AI_AND_COST.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Demo script](docs/DEMO_SCRIPT.md)
+
+## Known limits
+
+- The FAQ answers are marked draft in the starter pack. AssessHub's product team should approve them before customers see them.
+- The wording check is a list of banned claims. It catches the ones the pack forbids, but an unusual phrasing of a new claim could pass.
+- Role classification uses word lists first, so an unusual frontline title triggers a question to the prospect.
+- "High volume" has no official threshold. Under 50 hires a month adds a point to confirm. The 50 is an assumption.
+- It is in English only, and has no login.
+- The interview questions and discussion topics in the report were written for this demo.
+
+## Next steps
+
+1. Get the FAQ answers approved, then add the questions prospects ask that currently redirect.
+2. Collect contact details with consent, and send the handover to the CRM.
+3. Add communication to the sample, since prospects ask for it.
+
+The original workbook stays local. To regenerate the JSON files, place the supplied workbook at `server/data/starter-pack.xlsx` and run `npm --prefix server run knowledge`. The checked-in JSON is sufficient to run the demo.

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: assesshub-ai-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_PATH
+        value: /tmp/assesshub.db

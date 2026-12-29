@@ -1,0 +1,131 @@
+.question-track {
+  height: 4px;
+  background: var(--color-wash);
+  margin-top: .8rem;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.question-track span {
+  display: block;
+  height: 100%;
+  background: var(--color-form);
+  transform-origin: left;
+}
+.saved-check {
+  display: inline-block;
+  vertical-align: .02em;
+  width: .82em;
+  height: .82em;
+  padding: .13em;
+  margin-right: .25em;
+  background: var(--color-marker);
+  color: var(--color-deep);
+  border-radius: 50%;
+  stroke-width: 3;
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes settle {
+  from { opacity: 0; scale: .94; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes draw-bar { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes trace { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+@keyframes drift { 50% { translate: 0 -6px; } }
+@keyframes dim { from { opacity: 0; } to { opacity: 1; } }
+@keyframes panel-in { from { translate: 100% 0; } to { translate: 0 0; } }
+@keyframes enter-view {
+  from { opacity: .48; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root { --ease-out: cubic-bezier(.2,.75,.25,1); }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 180ms;
+    pointer-events: none;
+  }
+
+  /* Introduce the brief first, then the sample results. */
+  .hero-copy > * { animation: rise .48s var(--ease-out) backwards; }
+  .hero-copy h1 { animation-delay: 55ms; }
+  .hero-copy .lead { animation-delay: 105ms; }
+  .hero-copy > div { animation-delay: 145ms; }
+  .hero-copy .fine { animation-delay: 180ms; }
+  .art img { animation: settle .55s var(--ease-out) backwards; }
+  .art .preview { animation: rise .48s var(--ease-out) .16s backwards; }
+  .art .complete {
+    animation: settle .38s var(--ease-out) .42s backwards, drift 3.2s ease-in-out .82s;
+  }
+  .complete svg path, .saved-check path {
+    stroke-dasharray: 36;
+    animation: trace .36s ease-out .18s backwards;
+  }
+  .complete svg path { animation-delay: .65s; }
+  .meter div, .skill-chart .recharts-bar-rectangle path,
+  [data-stage="questions"] details[open] li span > span {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: draw-bar .6s var(--ease-out) .1s backwards;
+  }
+  .skill-line:nth-child(4) .meter div { animation-delay: .19s; }
+  .skill-line:nth-child(5) .meter div { animation-delay: .28s; }
+
+  /* Scroll-linked reveals stay readable even at the very bottom of the viewport. */
+  @supports (animation-timeline: view()) {
+    .sectors > button, .steps li, .welcome footer .wrap,
+    [data-stage="recommendation"] article section,
+    [data-stage="report"] article section:not(.bg-form, .bg-white),
+    .print-plain article dl > div {
+      animation: enter-view linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry-crossing 14vh;
+    }
+  }
+
+  [data-stage] h1, .enter-question, [data-stage="questions"] article:last-child,
+  [data-stage="assessment"] section > div, .print-plain article,
+  details[open] > div, [id^="source-"], [role="alert"] {
+    animation: rise .28s var(--ease-out) backwards;
+  }
+  .enter-question h1 { animation: none; }
+  .question-track span { transition: transform .32s var(--ease-out); }
+  [data-stage="report"] .figure, .saved-check, [aria-current="step"] .bubble {
+    animation: settle .36s var(--ease-out) backwards;
+  }
+  .score-dots .bubble[data-on="true"]::after {
+    animation: settle .32s var(--ease-out) backwards;
+  }
+  .score-dots .bubble:nth-child(2)::after { animation-delay: .06s; }
+  .score-dots .bubble:nth-child(3)::after { animation-delay: .12s; }
+  .score-dots .bubble:nth-child(4)::after { animation-delay: .18s; }
+  .score-dots .bubble:nth-child(5)::after { animation-delay: .24s; }
+  .score-dots .bubble:nth-child(6)::after { animation-delay: .30s; }
+
+  dialog[open]::backdrop { animation: dim .2s ease-out; }
+  dialog.sample-dialog[open] { animation: settle .24s var(--ease-out); }
+  dialog[open]:not(.sample-dialog) { animation: panel-in .3s var(--ease-out); }
+  .btn, .chip, .sectors button, .preview, .sector-icon, .btn svg,
+  .sectors button svg, .open-report svg, nav .bubble, label:has(input[type="radio"]) {
+    transition: transform .2s var(--ease-out), box-shadow .2s, color .16s, background-color .16s, border-color .16s;
+  }
+  @media (hover: hover) {
+    .btn:not(:disabled):hover, .chip:not(:disabled):hover { transform: translateY(-2px); }
+    .btn:hover .lucide-arrow-right { transform: translateX(4px); }
+    .sectors button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 26px #13277612;
+    }
+    .sectors button:hover .sector-icon { transform: rotate(-5deg) scale(1.06); }
+    .sectors button:hover .lucide-arrow-up-right, .preview:hover .open-report svg,
+    .btn:hover .lucide-arrow-up-right { transform: translate(2px,-2px); }
+    nav button:enabled:hover .bubble { transform: scale(1.08); }
+  }
+  .btn:not(:disabled):active, .chip:active, .sectors button:active { transform: scale(.975); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome .preview:hover { transform: none; }
+}

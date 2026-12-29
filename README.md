@@ -16,7 +16,7 @@ npm start
 
 Open http://localhost:8000.
 
-**Configure live AI.** Copy `server/.env.example` to `server/.env`, put your key in `LLM_API_KEY`, and restart. The default is Google Gemini, which has a free tier. OpenAI, Groq and any other OpenAI-compatible endpoint also work.
+**Configure live AI.** Copy `server/.env.example` to `server/.env`, put your key in `LLM_API_KEY`, and restart. The default is Google Gemini, which has a free tier. OpenAI, Groq and any other OpenAI-compatible endpoint also work. The hosted demo on Render uses Groq with `openai/gpt-oss-120b` (see `render.yaml`).
 
 Select **Use live AI** on the requirement or product questions screen to opt in. Refreshing or restarting clears this choice. The whole journey works with built-in rules when AI is off.
 

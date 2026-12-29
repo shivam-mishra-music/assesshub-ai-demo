@@ -4,7 +4,8 @@
 
 | Tool | Used for |
 |---|---|
-| Google Gemini, `gemini-3.1-flash-lite` by default | Three jobs inside the app: understand the note, write the recommendation, match questions |
+| Groq, `openai/gpt-oss-120b`, on the hosted Render demo | Three jobs inside the app: understand the note, write the recommendation, match questions. Configured in `render.yaml` at $0.15 / $0.60 per 1M input / output tokens |
+| Google Gemini, `gemini-3.1-flash-lite`, the local default in `server/.env.example` | The same three jobs when run locally |
 | `openai/gpt-oss-120b` | Earlier live evaluation. Five runs averaged 1,835 input and 1,825 output tokens, with an estimated cost of $0.00190 per run at the configured rates. See the [report](TEST_REPORT_ai.md). |
 | OpenAI Codex | Reviewed the implementation, updated consent and recommendation logic, and added browser and API regression tests |
 | Claude, by Anthropic | Helped design and write the code, interface, tests and these documents |
@@ -24,6 +25,10 @@ The browser starts in rules mode. Opting in allows subsequent requests to use li
 A failed call is retried once. A session stops at 40 calls.
 
 ## Estimated cost of one complete run
+
+**Hosted demo (Groq, `openai/gpt-oss-120b`):** about $0.0019 per run, measured over five runs (1,835 input and 1,825 output tokens on average).
+
+**Local default (Gemini):**
 
 This assumes one note, one recommendation and three reworded questions, on the paid tier.
 

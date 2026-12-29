@@ -30,6 +30,7 @@ export default function App() {
   const [session, setSession] = useState(null);
   const [stage, setStage] = useState(fromHash);
   const [error, setError] = useState(null);
+  const [slowStart, setSlowStart] = useState(false);
   const [allowAI, setAllowAI] = useState(false);
   const [scenario, setScenario] = useState(null);
   const [details, setDetails] = useState(false);
@@ -37,6 +38,8 @@ export default function App() {
 
   const boot = useCallback(async () => {
     setError(null);
+    setSlowStart(false);
+    const timer = setTimeout(() => setSlowStart(true), 4000);
     try {
       const cfg = await api.config();
       const saved = read("session");
@@ -45,6 +48,7 @@ export default function App() {
       setConfig(cfg);
       setSession(s);
     } catch (e) { setError(e.message); }
+    finally { clearTimeout(timer); }
   }, []);
 
   useEffect(() => {
@@ -75,7 +79,7 @@ export default function App() {
   if (!config || !session) {
     return (
       <main className="on-ink min-h-dvh grid place-content-center gap-6 bg-form text-white p-6">
-        {error ? <><Alert>{error}</Alert><button className="btn btn-paper" onClick={boot}>Try again</button></> : <Working>Opening the demo</Working>}
+        {error ? <><Alert>{error}</Alert><button className="btn btn-paper" onClick={boot}>Try again</button></> : <Working>{slowStart ? "Connecting to the demo server. The first visit can take a minute." : "Opening the demo"}</Working>}
       </main>
     );
   }

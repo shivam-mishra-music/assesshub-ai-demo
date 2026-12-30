@@ -1,8 +1,35 @@
-# AssessHub: AI product demo and sales consultant
+# AssessHub · Interactive hiring demo
 
-A prospect describes a frontline hiring need, gets a recommended assessment, sits a six-question sample, reads the employer report, asks product questions, and leaves a handover. No salesperson is needed.
+[**Launch the live demo**](https://assesshub-ai-demo.onrender.com) · [Four-minute walkthrough](docs/DEMO_SCRIPT.md) · [AI evaluation](docs/TEST_REPORT_ai.md) · [AI tools and cost](docs/AI_AND_COST.md)
 
-This is a prototype on the supplied fictional data. The handover stays in the demo. Live AI is optional and sends the fictional brief and questions to the configured provider.
+Explore a frontline hiring decision from both sides. Describe a role, review the recommended assessment, then answer six questions as a candidate. Switch to the employer report to see which skills the sample covers and what to ask in an interview.
+
+![AssessHub landing page with live AI and built-in rules options](docs/images/landing.png)
+
+## Try the retail scenario
+
+1. Choose **Retail** under **Try a hiring scenario**. Review the store associate brief and select **Recommend an assessment**.
+2. Select **Take the sample**, answer the six questions and open the employer report. The chart compares your results with a fictional candidate’s scores.
+3. Ask a product question, then save a simulated handover. The handover stays in the demo. Nobody receives a message.
+
+![Employer report comparing a store associate’s sample score of 2 out of 6 with a fictional candidate across three skills](docs/images/employer-report.png)
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Browser["React app"] <-->|HTTPS| API["Express API on Render"]
+    API <--> DB[("SQLite sessions and handovers")]
+    API --> Guide["Hiring brief, recommendations and Q&A"]
+    API --> Score["Scoring and employer report"]
+    Guide --> Facts["Approved facts and FAQs"]
+    Guide -.->|With consent| AI["Groq"]
+    Score --> Key["Server-side answer key"]
+```
+
+The demo starts with built-in rules. If you opt in, Groq can process fictional hiring briefs and product questions. The server checks generated recommendations against approved facts and uses rules when a response fails validation. Scoring and handover run without AI.
+
+[Architecture decisions](docs/ARCHITECTURE.md) · [API reference](docs/API.md) · [Rules-only evaluation](docs/TEST_REPORT_fallback.md)
 
 ## Run it
 
@@ -20,7 +47,7 @@ Open http://localhost:8000.
 
 Choose **Start with AI** on the landing page or enable **Use live AI** on the requirement or product questions screen. Refreshing the same tab keeps your choice. Restarting the demo or selecting a new employer clears it. The whole journey works with built-in rules when AI is off.
 
-For the technical round, follow the [four-minute walkthrough](docs/DEMO_SCRIPT.md). Use fictional data only. Share the source privately and exclude `server/.env`, local databases and dependency folders.
+Use fictional data only. Keep `server/.env`, the starter workbook, local databases and dependency folders out of Git.
 
 For development, run `npm run dev` from the project root after setup. Open the Local URL printed by Vite (usually http://localhost:5173). This command starts both services and assigns the API a free local port. Press Ctrl+C to stop both. The separate `dev:server` and `dev:client` commands still work with the API on port 8000.
 

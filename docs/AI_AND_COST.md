@@ -10,7 +10,7 @@
 | OpenAI Codex | Reviewed the implementation, updated consent and recommendation logic, and added browser and API regression tests |
 | Claude, by Anthropic | Helped design and write the code, interface, tests and these documents |
 
-The browser starts in rules mode. Opting in allows subsequent requests to use live AI. The provider can be changed in `server/.env`. No key is in the code.
+The browser starts in rules mode. Choosing **Start with AI** or checking **Use live AI** enables live requests for the current demo in this tab, including after a refresh. The provider can be changed in `server/.env`. No key is in the code.
 
 ## Calls in one run
 

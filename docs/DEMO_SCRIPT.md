@@ -1,6 +1,6 @@
 # Demo script: Demo Contact Centre, four minutes
 
-Choose **Start interactive demo** on the landing page. Rehearse once with fictional data. After restarting, select **Use live AI** again. Check the provider in **Run details**. If the checkbox is missing, the server is running without a configured model.
+Choose **Start with AI** on the landing page. Rehearse once with fictional data. After restarting, select **Use live AI** again. Check the provider in **Run details**. If the checkbox is missing, the server is running without a configured model.
 
 | Time | Do | Say |
 |---|---|---|

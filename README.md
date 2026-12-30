@@ -18,7 +18,7 @@ Open http://localhost:8000.
 
 **Configure live AI.** Copy `server/.env.example` to `server/.env`, put your key in `LLM_API_KEY`, and restart. The default is Google Gemini, which has a free tier. OpenAI, Groq and any other OpenAI-compatible endpoint also work. The hosted demo on Render uses Groq with `openai/gpt-oss-120b` (see `render.yaml`).
 
-Select **Use live AI** on the requirement or product questions screen to opt in. Refreshing or restarting clears this choice. The whole journey works with built-in rules when AI is off.
+Choose **Start with AI** on the landing page or enable **Use live AI** on the requirement or product questions screen. Refreshing the same tab keeps your choice. Restarting the demo or selecting a new employer clears it. The whole journey works with built-in rules when AI is off.
 
 For the technical round, follow the [four-minute walkthrough](docs/DEMO_SCRIPT.md). Use fictional data only. Share the source privately and exclude `server/.env`, local databases and dependency folders.
 

@@ -5,7 +5,7 @@ import Rail from "./components/Rail.jsx";
 import RunDetails from "./components/RunDetails.jsx";
 import Working from "./components/Working.jsx";
 import { api } from "./lib/api.js";
-import { clear, read, write } from "./lib/storage.js";
+import { clear, read, write, hasConsent, saveConsent } from "./lib/storage.js";
 import Landing from "./stages/Landing.jsx";
 import Assessment from "./stages/Assessment.jsx";
 import Discovery from "./stages/Discovery.jsx";
@@ -45,6 +45,7 @@ export default function App() {
       const saved = read("session");
       let s = saved && (await api.load(saved).catch((e) => { if (e.code === "session_not_found") return null; throw e; }));
       if (!s) { clear(); s = await api.create(); write("session", s.id); }
+      setAllowAI(cfg.ai.enabled && hasConsent(s.id, cfg.ai));
       setConfig(cfg);
       setSession(s);
     } catch (e) { setError(e.message); }
@@ -55,7 +56,7 @@ export default function App() {
     boot();
     const onHash = () => {
       // Cross-fade where the browser supports it.
-      const update = () => { flushSync(() => { setStage(fromHash()); if (fromHash() === "home") { setScenario(null); setAllowAI(false); } }); scrollTo(0, 0); main.current?.querySelector("h1")?.focus(); };
+      const update = () => { flushSync(() => { setStage(fromHash()); if (fromHash() === "home") setScenario(null); }); scrollTo(0, 0); main.current?.querySelector("h1")?.focus(); };
       if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.startViewTransition(update);
       } else update();
@@ -84,6 +85,10 @@ export default function App() {
     );
   }
 
+  const chooseAI = (enabled) => {
+    saveConsent(session.id, config.ai, enabled);
+    setAllowAI(enabled);
+  };
   const status = session.recommendation?.status;
   const inScope = status === "ok";
   const canOpen = (id) => ({
@@ -106,7 +111,7 @@ export default function App() {
     await boot();
   };
   if (stage === "home") {
-    return <Landing main={main} config={config} resume={Boolean(session.requirement)} startScenario={startScenario} />;
+    return <Landing main={main} config={config} resume={Boolean(session.requirement)} startScenario={startScenario} chooseAI={chooseAI} />;
   }
   // Server replies carry the whole session, so the client never merges state by hand.
   const ai = { ...config.ai, enabled: config.ai.enabled && allowAI };
@@ -118,8 +123,8 @@ export default function App() {
       <main ref={main} data-stage={current} className="flex-1 min-w-0">
         {config.ai.enabled && ["requirement", "questions"].includes(current) && (
           <label className="no-print flex cursor-pointer items-center gap-3 border-b border-rule bg-wash px-5 py-3 sm:px-10 text-sm">
-            <input type="checkbox" className="size-5 shrink-0 accent-form" checked={allowAI} onChange={(e) => setAllowAI(e.target.checked)} />
-            <span><strong>Use live AI</strong> · Allow {config.ai.provider} to process my fictional hiring brief and product questions. Leave unchecked to use built-in rules.</span>
+            <input type="checkbox" className="size-5 shrink-0 accent-form" checked={allowAI} onChange={(e) => chooseAI(e.target.checked)} />
+            <span><strong className="text-form">Use live AI</strong> · {allowAI ? "On for this tab" : "Off · Using built-in rules"}<span className="block">Allow {config.ai.provider} to process your fictional brief and product questions.</span></span>
           </label>
         )}
         {current === "requirement" && <Discovery {...props} scenario={session.requirement ? null : scenario} />}

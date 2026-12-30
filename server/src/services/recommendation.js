@@ -39,6 +39,9 @@ Return one JSON object:
 Rules:
 - summary: 2 sentences, under 50 words. Start from this prospect's own challenge and role, then say how the recommendation addresses it.
 - matches: 2 to 4. "need" is a short phrase in the prospect's own words. "fact_id" is the approved fact that answers it. "reason" is one sentence under 25 words linking the two. Use each fact once.
+- Cover each priority_fact_id first. Copy "need" verbatim from the challenge, role or skills. Use the role when a need is unclear. Do not invent a label for it.
+- Keep each reason to 8–20 words. Describe the action a recruiter can take using the approved capability. Avoid numbers, promises, efficiency claims and words such as quickly, efficiently or streamline.
+- Example for F03: "Role reports help interviewers compare applicants across locations and choose discussion topics."
 - Rest every statement on the approved facts, and respect each fact's boundary.
 - Never mention price, accuracy, prediction, guarantees, savings, speed, improvement, integrations, languages, client names, or a number the prospect did not give.
 - Text using any of these words is discarded: ensure, guarantee, predict, accurate, proven, validated, best, leading, improve, reduce, increase, faster, save, eliminate, optimise, instant, automatic. Say "supports" or "helps" instead.
@@ -50,10 +53,11 @@ export async function recommend(req, calls, { confirmedFrontline = false } = {})
   const scope = confirmedFrontline ? "frontline" : classifyRole(req.role);
   if (scope === "not_frontline") return outOfScope(req);
 
+  const priorities = themeMatches(req);
   const facts = FACT_IDS.map((id) => ({ id, text: factsById[id].text, boundary: factsById[id].boundary }));
   const ai = await completeJson({
     purpose: "Recommend", system: SYSTEM, schema: output, calls,
-    user: JSON.stringify({ approved_facts: facts, requirement: req }),
+    user: JSON.stringify({ approved_facts: facts, priority_fact_ids: priorities.map((m) => m.factId), requirement: req }),
   });
   if (scope === "unclear") {
     if (ai?.role_type === "not_frontline") return outOfScope(req);
@@ -74,7 +78,6 @@ export async function recommend(req, calls, { confirmedFrontline = false } = {})
   const summaryOk = isSafeText(ai?.summary, { maxWords: 65, allowedNumbers: numbers }) && isGrounded(ai.summary, said);
   const useMatches = matches.length >= 2;
   // Reserve space for the customer's priorities before trimming optional matches.
-  const priorities = themeMatches(req);
   const priorityIds = new Set(priorities.map((m) => m.factId));
   const required = priorities.filter((m) => !matches.some((a) => a.factId === m.factId));
   const optional = matches.filter((m) => !priorityIds.has(m.factId)).slice(0, 4 - priorities.length);

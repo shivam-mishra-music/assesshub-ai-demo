@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, ArrowDown, Landmark, Store, Headset, Package, Truck, X, ChartNoAxesColumn, Check, ClipboardList, MessagesSquare, FileChartColumn, Handshake } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkles, Landmark, Store, Headset, Package, Truck, X, ChartNoAxesColumn, Check, ClipboardList, MessagesSquare, FileChartColumn, Handshake } from "lucide-react";
 import "./landing.css";
 
 const sectors = {
@@ -13,7 +13,7 @@ const steps = [
   [Handshake, "Choose a next step", "Ask product questions and save a simulated handover for a trial or a conversation with the team."],
 ];
 
-export default function Landing({ main, config, resume, startScenario }) {
+export default function Landing({ main, config, resume, startScenario, chooseAI }) {
   const dialog = useRef(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -55,10 +55,17 @@ export default function Landing({ main, config, resume, startScenario }) {
           <h1 tabIndex={-1}>Frontline hiring,<br/><em>from both sides.</em></h1>
           <p className="lead">Tell us who you’re hiring. Try a sample assessment as a candidate, then explore the results as a recruiter.</p>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-            <a className="btn btn-form" href="#requirement">{start}<ArrowRight size={20}/></a>
-            <button className="inline-flex items-center gap-2 font-semibold py-3" onClick={() => scroll("steps")}>How it works <ArrowDown size={17}/></button>
+            {config.ai.enabled ? <>
+              <a className="btn btn-form" href="#requirement" aria-describedby="ai-disclosure" onClick={() => chooseAI(true)}>
+                <Sparkles size={19} aria-hidden="true"/>{resume ? "Resume with AI" : "Start with AI"}<ArrowRight size={19}/>
+              </a>
+              <a className="textlink font-semibold" href="#requirement" onClick={() => chooseAI(false)}>Continue with built-in rules</a>
+            </> : <a className="btn btn-form" href="#requirement">{start}<ArrowRight size={20}/></a>}
           </div>
-          <p className="fine">Fictional data <span>·</span> No sign-up <span>·</span> Optional live AI</p>
+          <p id="ai-disclosure" className="fine max-w-[52ch]">{config.ai.enabled
+            ? `Choosing AI lets ${config.ai.provider} process your fictional hiring brief and product questions in this tab. You can switch it off anytime.`
+            : "Live AI is unavailable. You can explore the full demo with built-in rules."}</p>
+          <button className="mt-4 text-form font-semibold max-[890px]:inline-flex hidden" onClick={() => scroll("steps")}>How it works ↓</button>
         </div>
         <div className="art">
           <img src="/frontline.svg" alt="" width="560" height="500"/>

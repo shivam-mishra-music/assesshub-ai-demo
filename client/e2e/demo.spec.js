@@ -14,15 +14,32 @@ test("guided discovery can revisit a completed answer", async ({ page }) => {
   await expect(page.getByRole("textbox")).toHaveValue("Store associate");
 });
 
-test("opt-in uses the local model and expires on refresh", async ({ page }) => {
-  await page.getByRole("checkbox").check();
+test("AI opt-in survives refresh and can be revoked", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Start with AI" }).click();
+  await expect(page.getByRole("checkbox")).toBeChecked();
   await page.getByRole("button", { name: /Product questions/ }).click();
   await page.getByLabel("Your question").fill("What do recruiters see afterwards?");
   const response = page.waitForResponse((r) => r.url().endsWith("/questions"));
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   expect((await (await response).json()).questions[0].method).toBe("ai");
   await page.reload();
-  await expect(page.getByRole("checkbox")).not.toBeChecked();
+  const toggle = page.getByRole("checkbox");
+  await expect(toggle).toBeChecked();
+  await toggle.uncheck();
+  await page.reload();
+  await expect(toggle).toBeVisible();
+  await expect(toggle).not.toBeChecked();
+  await toggle.check();
+  await page.goto("/");
+  await page.getByRole("link", { name: "Continue with built-in rules" }).click();
+  await expect(toggle).toBeVisible();
+  await expect(toggle).not.toBeChecked();
+  await toggle.check();
+  await page.goto("/");
+  await page.getByRole("button", { name: /Banking/ }).click();
+  await expect(toggle).toBeVisible();
+  await expect(toggle).not.toBeChecked();
 });
 
 test("complete the six stages and restore the simulated handover", async ({ page }) => {

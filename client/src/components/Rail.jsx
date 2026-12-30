@@ -36,7 +36,10 @@ export default function Rail({ stages, stage, isDone, canOpen, go, onDetails, on
       </nav>
 
       <div className="hidden lg:grid gap-1 mt-auto pl-11 pr-4 pb-8 justify-items-start text-[.95rem]">
-        <p className="text-sm text-lead mb-2">{!ai.enabled ? "AI off, using built-in rules" : failing ? "AI isn't answering, using built-in rules" : `AI on: ${ai.model}`}</p>
+        <p role="status" className="text-sm mb-2">
+          <strong className="block text-form">{!ai.enabled ? "Built-in rules" : failing ? "Last AI request failed" : "Live AI enabled"}</strong>
+          {ai.enabled && (failing ? "Using built-in rules for this response" : ai.model)}
+        </p>
         <button className="textlink inline-flex items-center gap-2" onClick={onDetails}><Activity size={17} aria-hidden="true" />Run details</button>
         <button className="textlink inline-flex items-center gap-2" onClick={onRestart}><RotateCcw size={17} aria-hidden="true" />Restart demo</button>
       </div>
